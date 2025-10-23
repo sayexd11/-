@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لا تخلو البحار من الهامور | حملة حماية الهامور</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0077be 0%, #00a8cc 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '🐟';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .logo {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        
+        nav {
+            background: #005580;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 18px 25px;
+            display: block;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        nav a:hover {
+            background: #003d5c;
+            border-bottom: 3px solid #ff6b35;
+        }
+        
+        section {
+            padding: 60px 30px;
+        }
+        
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        h2 {
+            color: #0077be;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+        
+        .alert-box {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.3);
+            text-align: center;
+        }
+        
+        .alert-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 5px solid #0077be;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            color: #ff6b35;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .messages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .message-card {
+            background: linear-gradient(135deg, #0077be 0%, #00a8cc 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,119,190,0.3);
+            transition: all 0.3s;
+        }
+        
+        .message-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,119,190,0.4);
+        }
+        
+        .message-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .goals {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        .goals ul {
+            list-style: none;
+        }
+        
+        .goals li {
+            padding: 15px 15px 15px 50px;
+            margin: 15px 0;
+            background: #f8f9fa;
+            border-right: 5px solid #0077be;
+            border-radius: 8px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .goals li:hover {
+            background: #e3f2fd;
+            transform: translateX(-5px);
+        }
+        
+        .goals li::before {
+            content: '✓';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+            background: #0077be;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #0077be;
+            border: 3px solid #0077be;
+        }
+        
+        .btn-secondary:hover {
+            background: #0077be;
+            color: white;
+        }
+        
+        .team {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .team h3 {
+            color: #0077be;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .team ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .team li {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .social-media {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .social-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            min-width: 200px;
+            transition: transform 0.3s;
+        }
+        
+        .social-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .social-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: #002d44;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        footer p {
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+        
+        .hashtags {
+            margin: 20px 0;
+            font-size: 1.2em;
+            color: #00a8cc;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.6em; }
+            nav ul { flex-direction: column; }
+            nav a { padding: 15px; }
+            .stats, .messages { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🐟 🌊 🛡️</div>
+            <h1>لا تخلو البحار من الهامور</h1>
+            <p class="subtitle">حملة وطنية للحفاظ على ثروتنا البحرية في الإمارات والمنطقة</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#about">عن الحملة</a></li>
+                <li><a href="#problem">المشكلة</a></li>
+                <li><a href="#messages">رسائلنا</a></li>
+                <li><a href="#goals">الأهداف</a></li>
+                <li><a href="#action">شارك معنا</a></li>
+                <li><a href="#contact">تواصل</a></li>
+            </ul>
+        </nav>
+        
+        <section id="about">
+            <h2>عن الحملة</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 900px; margin: 0 auto 30px; line-height: 2;">
+                حملة إعلامية توعوية متكاملة تهدف إلى حماية سمكة الهامور من خطر الانقراض في دولة الإمارات العربية المتحدة والمنطقة. 
+                الهامور ليس مجرد سمكة، بل هو جزء من تراثنا البحري وثروة وطنية يجب الحفاظ عليها للأجيال القادمة.
+            </p>
+            
+            <div class="alert-box">
+                <h3>⚠️ تحذير بيئي عاجل</h3>
+                <p style="font-size: 1.2em;">
+                    تعرض مخزون الهامور لاستغلال يفوق الحد الآمن بـ <strong>5 أضعاف</strong>، 
+                    وانخفض المخزون القادر على التكاثر إلى <strong>10% فقط</strong> من مستواه الطبيعي!
+                </p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div style="font-size: 3em;">📉</div>
+                    <div class="stat-number">90%</div>
+                    <p><strong>انخفاض في الطاقة الإنجابية</strong><br>خلال العقود الأخيرة</p>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 3em;">⚡</div>
+                    <div class="stat-number">5×</div>
+                    <p><strong>استغلال مفرط</strong><br>يفوق الحد الآمن للاستدامة</p>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 3em;">🔴</div>
+                    <div class="stat-number">10%</div>
+                    <p><strong>المخزون المتبقي</strong><br>القادر على التكاثر الطبيعي</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="problem">
+            <h2>لماذا الهامور مهدد؟</h2>
+            
+            <div class="goals">
+                <h3 style="color: #ff6b35; font-size: 1.6em; margin-bottom: 20px;">الأسباب الرئيسية:</h3>
+                <ul>
+                    <li><strong>الصيد الجائر:</strong> صيد الأسماك بمعدلات تفوق قدرة الطبيعة على التعويض والتكاثر</li>
+                    <li><strong>صيد الصغار:</strong> استنزاف صغار الهامور "الصواوي" قبل وصولها لمرحلة التكاثر</li>
+                    <li><strong>تدهور الموائل:</strong> تراجع الشعاب المرجانية بسبب ابيضاض المرجان وارتفاع حرارة المياه</li>
+                    <li><strong>الخصائص البيولوجية:</strong> الهامور يولد أنثى ثم يتحول لذكر، والصيد يستهدف الأفراد الكبيرة (الذكور)</li>
+                    <li><strong>نقص الوعي:</strong> عدم إدراك المستهلكين لخطورة الوضع وأهمية الخيارات المستدامة</li>
+                </ul>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 25px; border-radius: 15px; border-right: 5px solid #ff6b35; margin: 30px 0;">
+                <h3 style="color: #856404; margin-bottom: 15px;">💡 هل تعلم؟</h3>
+                <p style="font-size: 1.1em; color: #856404;">
+                    يمكن أن يعيش الهامور لأكثر من <strong>20 عامًا</strong>، لكن ما يُصاد اليوم لا يتجاوز عمره <strong>7-10 أعوام</strong> فقط! 
+                    هذا يعني أننا نقطع دورة حياته قبل أن يحقق إمكاناته الكاملة في التكاثر.
+                </p>
+            </div>
+        </section>
+        
+        <section id="messages">
+            <h2>رسائلنا الرئيسية</h2>
+            
+            <div class="messages">
+                <div class="message-card">
+                    <h3>🇦🇪 الهامور كنز وطني</h3>
+                    <p>حافظوا عليه! الهامور ليس مجرد سمكة، بل هو ثروة وطنية وتراثية للإمارات. حمايته واجب وطني يثير الفخر والمسؤولية.</p>
+                </div>
+                
+                <div class="message-card">
+                    <h3>🐟 صغار الهامور = مستقبل الهامور</h3>
+                    <p>صيد أو شراء الأسماك الصغيرة يعني القضاء على أجيال المستقبل. دعوها تكبر وتتكاثر!</p>
+                </div>
+                
+                <div class="message-card">
+                    <h3>🤝 معًا لأجل بحار زاخرة بالحياة</h3>
+                    <p>التعاون والعمل الجماعي من أجل استدامة البيئة البحرية. الهامور جزء لا يتجزأ من نظامنا البيئي.</p>
+                </div>
+                
+                <div class="message-card">
+                    <h3>🎯 اختر بحكمة… ولا تنسَ الهامور</h3>
+                    <p>اختر بدائل مستدامة، أو التزم بشراء الأسماك الكبيرة فقط. خياراتك اليوم تحدد مستقبل بحارنا.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="goals">
+            <h2>أهداف الحملة</h2>
+            
+            <div class="goals">
+                <ul>
+                    <li>رفع مستوى الوعي بمشكلة استنزاف الهامور بنسبة 30% بين الجمهور المستهدف</li>
+                    <li>تحقيق تغيير إيجابي في سلوك المستهلكين بنسبة 20% في تجنب شراء صغار الأسماك</li>
+                    <li>تقوية المشاركة المجتمعية من خلال شركاء داعمين (مطاعم، جمعيات، مدارس)</li>
+                    <li>جمع 1000 توقيع على مبادرة "حماية الهامور" لدعم السياسات الوطنية والإقليمية</li>
+                    <li>استعادة التوازن في مخزون الهامور وضمان استدامته للأجيال القادمة</li>
+                </ul>
+            </div>
+            
+            <div class="team">
+                <h3>👥 فريق العمل</h3>
+                <ul>
+                    <li>حمد عبدالرحمن أل علي<br><small>12201013908</small></li>
+                    <li>سلطان خاتم القبيسي<br><small>12107013564</small></li>
+                    <li>حمدان احمد بن غالب<br><small>K-032234056</small></li>
+                    <li>عبد الله يحيى العدوي<br><small>12203014035</small></li>
+                    <li>ناصر خالد الحوسني<br><small>K-917770111</small></li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="action" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="color: white;">شارك معنا في إنقاذ الهامور</h2>
+            
+            <div class="action-buttons">
+                <a href="#pledge" class="btn btn-primary">وقّع التعهد</a>
+                <a href="#share" class="btn btn-secondary">شارك الحملة</a>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin: 30px 0; backdrop-filter: blur(10px);">
+                <h3 style="font-size: 1.8em; margin-bottom: 20px;">✅ كيف تساهم؟</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; text-align: right;">
+                    <div>
+                        <h4 style="font-size: 1.3em; margin-bottom: 10px;">🛒 كمستهلك:</h4>
+                        <p>• رفض شراء صغار الهامور<br>• اختيار بدائل مستدامة<br>• دعم المطاعم الصديقة للبيئة</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.3em; margin-bottom: 10px;">🎣 كصياد:</h4>
+                        <p>• الالتزام بالأحجام القانونية<br>• احترام مواسم الحظر<br>• استخدام أدوات صيد مستدامة</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.3em; margin-bottom: 10px;">📢 كناشط:</h4>
+                        <p>• نشر الوعي على السوشيال ميديا<br>• المشاركة في الفعاليات<br>• التوقيع على العرائض</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <h2>تابعنا على وسائل التواصل</h2>
+            
+            <div class="social-media">
+                <div class="social-card">
+                    <div class="social-icon">📸</div>
+                    <h4>Instagram</h4>
+                    <p style="color: #0077be; font-weight: bold;">#أنقذوا_الهامور<br>#Hamoor_UAE</p>
+                </div>
+                <div class="social-card">
+                    <div class="social-icon">🐦</div>
+                    <h4>Twitter</h4>
+                    <p style="color: #0077be; font-weight: bold;">#حماية_الهامور<br>#بحارنا_ثروتنا</p>
+                </div>
+                <div class="social-card">
+                    <div class="social-icon">▶️</div>
+                    <h4>YouTube</h4>
+                    <p style="color: #0077be; font-weight: bold;">#لا_تخلو_البحار_من_الهامور</p>
+                </div>
+                <div class="social-card">
+                    <div class="social-icon">🎵</div>
+                    <h4>TikTok</h4>
+                    <p style="color: #0077be; font-weight: bold;">#تحدي_الهامور<br>#SaveHamoor</p>
+                </div>
+            </div>
+            
+            <div class="hashtags">
+                <p style="text-align: center; font-size: 1.3em; margin: 30px 0;">
+                    <strong>استخدم هاشتاجاتنا:</strong><br>
+                    #أنقذوا_الهامور #حماية_الهامور #بحارنا_ثروتنا #Hamoor_UAE #SaveHamoor<br>
+                    #الاستدامة_البحرية #خليجنا_مسؤوليتنا #لا_تخلو_البحار_من_الهامور
+                </p>
+            </div>
+        </section>
+        
+        <footer>
+            <p style="font-size: 1.4em; margin-bottom: 20px;">🐟 لا تخلو البحار من الهامور 🌊</p>
+            <p>حملة توعوية وطنية للحفاظ على أسماك الهامور في الإمارات والمنطقة</p>
+            <p style="margin-top: 20px; opacity: 0.8;">© 2025 جميع الحقوق محفوظة | مشروع توعوي بيئي</p>
+            <p style="margin-top: 30px; font-size: 1.2em; color: #00a8cc;">
+                <strong>معًا نحمي كنوزنا البحرية للأجيال القادمة</strong>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
